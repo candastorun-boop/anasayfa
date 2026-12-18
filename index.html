@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oteller, Tatil Temaları, Turlar ve Ulaşım | Etstur ana sayfa taslağı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ets-blue: #056BFD;
+    --ets-chip-text: #2C55A5;
+    --ets-chip-line: #D3DDF2;
+    --ets-ink: #000929;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ets-ink);
+    font-family: Montserrat, "Proxima Nova", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  .hotels {
+    max-width: 1232px;
+    margin: 0 auto;
+    padding: 56px 16px 64px;
+  }
+
+  .hotels__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .hotels__title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hotels__title h2 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 36px;
+    font-weight: 600;
+  }
+  .hotels__title span {
+    width: 64px;
+    height: 8px;
+    border-radius: 6px;
+    background: var(--ets-blue);
+  }
+  .hotels__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    color: var(--ets-blue);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    white-space: nowrap;
+  }
+  .hotels__all:hover { text-decoration: underline; }
+  .hotels__all svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .hotels__body {
+    display: grid;
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    margin-top: 28px;
+  }
+  .hotels__panels { min-width: 0; }
+
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .tab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    border: 1px solid var(--ets-chip-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ets-chip-text);
+    padding: 14px 18px 14px 20px;
+    font: 500 16px/24px Montserrat, "Proxima Nova", sans-serif;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .tab svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: .45;
+    transition: opacity .2s, transform .2s;
+  }
+  .tab:hover { border-color: var(--ets-blue); color: var(--ets-blue); }
+  .tab:hover svg { opacity: 1; }
+  .tab[aria-selected="true"] {
+    background: var(--ets-blue);
+    border-color: var(--ets-blue);
+    color: #fff;
+    font-weight: 600;
+  }
+  .tab[aria-selected="true"] svg { opacity: 1; transform: translateX(2px); }
+  .tab:focus-visible, .slider__arrow:focus-visible, .chips a:focus-visible, .card:focus-visible {
+    outline: 2px solid var(--ets-blue);
+    outline-offset: 3px;
+  }
+
+  .panel[hidden] { display: none; }
+
+  .slider { position: relative; }
+  .slider__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 48px) / 3);
+    gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .slider__track::-webkit-scrollbar { display: none; }
+  .slide { scroll-snap-align: start; }
+
+  .card {
+    position: relative;
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #DDE6F2;
+  }
+  .card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+  }
+  .card:hover img { transform: scale(1.05); }
+  .card__text {
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 80px 24px 24px;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 55%, rgba(0,0,0,.6) 100%);
+    color: #fff;
+  }
+  .card__title { margin: 0; font-size: 18px; line-height: 26px; font-weight: 600; }
+  .card__text small { font-size: 14px; line-height: 20px; font-weight: 400; }
+
+  .slider__arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--ets-chip-line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ets-blue);
+    box-shadow: 0 6px 20px rgba(0, 9, 41, .14);
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition: opacity .2s, background-color .2s;
+  }
+  .slider__arrow--prev { left: -20px; }
+  .slider__arrow--next { right: -24px; }
+  .slider__arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .slider__arrow:hover { background: #F2F7FF; }
+  .slider__arrow:disabled, .slider__arrow[hidden] { opacity: 0; pointer-events: none; }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 12px 22px;
+    border: 1px solid var(--ets-chip-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--ets-chip-text);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    white-space: nowrap;
+    transition: border-color .2s, color .2s, background-color .2s;
+  }
+  .chips a:hover { border-color: var(--ets-blue); color: var(--ets-blue); background: #F7FAFF; }
+
+  @media (max-width: 1279px) {
+    .slider__arrow--next { right: -8px; }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .hotels__body { grid-template-columns: 220px minmax(0, 1fr); gap: 28px; }
+    .slider__track { grid-auto-columns: calc((100% - 24px) / 2); }
+  }
+  @media (max-width: 1023px) {
+    .hotels { padding: 40px 0 48px; }
+    .hotels__head, .tabs, .chips { padding-left: 16px; padding-right: 16px; }
+    .hotels__title h2 { font-size: 24px; line-height: 28px; }
+    .hotels__all { font-size: 14px; line-height: 20px; margin-top: 4px; }
+    .hotels__all svg { width: 18px; height: 18px; }
+    .hotels__body { display: block; margin-top: 20px; }
+    .tabs {
+      flex-direction: row;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: none;
+      width: auto;
+      min-height: 40px;
+      padding: 8px 16px;
+      font-size: 14px;
+      line-height: 22px;
+      border-radius: 10px;
+    }
+    .tab svg { display: none; }
+    .slider__track {
+      grid-auto-columns: 66%;
+      gap: 12px;
+      padding: 0 16px;
+      scroll-padding: 0 16px;
+    }
+    .card { border-radius: 20px; }
+    .card__text { padding: 56px 16px 16px; }
+    .card__title { font-size: 16px; line-height: 22px; }
+    .card__text small { font-size: 12px; line-height: 16px; }
+    .slider__arrow { display: none; }
+    .chips {
+      flex-wrap: nowrap;
+      gap: 8px;
+      margin-top: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chips a { min-height: 44px; padding: 10px 16px; font-size: 14px; line-height: 22px; border-radius: 10px; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    .slider__track { grid-auto-columns: 38%; }
+  }
+  @media (min-width: 1024px) {
+    .panel--grid .slider__track {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+    }
+    .panel--grid .card { aspect-ratio: 1 / 1; border-radius: 24px; }
+    .panel--grid .card__text { padding: 56px 20px 18px; }
+    .panel--grid .card__title { font-size: 16px; line-height: 22px; }
+    .panel--grid .slider__arrow { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slider__track { scroll-behavior: auto; }
+    .card img, .tab, .chips a { transition: none; }
+    .card:hover img { transform: none; }
+  }
+
+  .card--blank {
+    background: linear-gradient(150deg, #e5f2ff, #c2d9ef 64%, #adc7e1);
+  }
+  .card--blank::before, .card--blank::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: #a7c6e4;
+    width: 150%;
+    height: 78%;
+    top: 47%;
+    left: -63%;
+    transform: rotate(14deg);
+  }
+  .card--blank::after {
+    background: #8db3d6;
+    left: 12%;
+    top: 50%;
+    transform: rotate(-24deg);
+  }
+  .card--blank .card__text {
+    background: linear-gradient(transparent, rgba(5,39,77,.6) 65%, rgba(5,39,77,.82));
+  }
+  .card--blank:hover { filter: brightness(.96); }
+  .foreign-all { display: flex; justify-content: flex-end; margin-top: 18px; }
+  .foreign-all a { margin-top: 0; }
+  @media (max-width: 1023px) {
+    .panel--grid .slider__track {
+      grid-template-columns: repeat(4, 44%);
+      grid-template-rows: auto auto;
+      grid-auto-flow: row;
+      gap: 12px;
+    }
+    .panel--grid .card { aspect-ratio: 1 / 1.08; border-radius: 16px; }
+    .panel--grid .card__text { padding: 42px 12px 12px; gap: 2px; }
+    .panel--grid .card__title { font-size: 14px; line-height: 19px; }
+    .foreign-all { padding: 0 16px; margin-top: 16px; }
+  }
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .panel--grid .slider__track { grid-template-columns: repeat(4, 30%); }
+    .panel--grid .card { aspect-ratio: 1.18; }
+  }
+  @media (max-width: 359px) {
+    .panel--grid .slider__track { grid-template-columns: repeat(4, 48%); }
+    .panel--grid .card__title { font-size: 13px; }
+  }
+
+
+  .themes, .tours, .transport {
+    padding: 0 16px 52px;
+    scroll-margin-top: 12px;
+  }
+  .themes .hotels__head, .tours .hotels__head, .transport .hotels__head {
+    border-top: 1px solid #E6ECF5;
+    padding: 36px 0 0;
+  }
+  @media (max-width: 740px) {
+    .themes, .tours, .transport { padding-bottom: 36px; }
+    .themes .hotels__head, .tours .hotels__head, .transport .hotels__head { padding-top: 26px; }
+  }
+  .theme {
+    align-self: start;
+    border-radius: 20px;
+    overflow: hidden;
+    min-width: 0;
+    scroll-snap-align: start;
+    background: white;
+    box-shadow: inset 0 0 0 1px var(--ets-chip-line);
+  }
+  .theme__card {
+    aspect-ratio: 1.72;
+    border-radius: 0;
+    width: 100%;
+    overflow: hidden;
+    background: #DDE6F2;
+  }
+  .theme__card .card__text {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 52px 16px 15px;
+    background: linear-gradient(transparent, rgba(0, 9, 41, .82));
+    color: white;
+  }
+  .theme__card .card__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 23px;
+  }
+  .theme__regions { padding: 0 14px; }
+  .theme__regions li + li { border-top: 1px solid #E3EBF6; }
+  .theme__regions h4 { margin: 0; }
+  .theme__regions a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 46px;
+    padding: 8px 0;
+    color: #214c98;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+  }
+  .theme__regions a:hover {
+    color: var(--ets-blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .theme__regions svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    fill: none;
+    stroke: var(--ets-blue);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .themes__controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .themes__range {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    margin-right: 6px;
+    color: #495d7f;
+  }
+  .themes__controls button {
+    border: 1px solid var(--ets-chip-line);
+    color: var(--ets-blue);
+    background: white;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .themes__controls button:disabled { color: #A5B5CB; cursor: default; }
+  .themes__controls button:enabled:hover { background: #F3F8FF; border-color: var(--ets-blue); }
+  .themes__controls svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+  .themes__grid {
+    --columns: 4;
+    --gap: 24px;
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: auto auto;
+    grid-auto-columns: calc((100% + var(--gap)) / var(--columns) - var(--gap));
+    gap: 20px var(--gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-top: 26px;
+  }
+  .themes__grid::-webkit-scrollbar { display: none; }
+
+  .themes :focus-visible { outline: 2px solid var(--ets-blue); outline-offset: 2px; }
+  .themes .card:focus-visible { outline-offset: -4px; outline-color: white; }
+  @media (max-width: 1000px) {
+    .themes__grid { --columns: 3; --gap: 18px; }
+  }
+  @media (max-width: 740px) {
+    .themes__grid { --columns: 2; --gap: 12px; margin-top: 20px; row-gap: 14px; }
+    .themes .hotels__title h2 { font-size: 24px; line-height: 28px; }
+    .themes__controls { gap: 6px; }
+    .themes__range { font-size: 12px; margin-right: 2px; }
+    .themes .hotels__head { gap: 8px; }
+  }
+  @media (max-width: 380px) {
+    .themes__range { display: none; }
+    .themes .hotels__title h2 { font-size: 21px; }
+  }
+  @media (max-width: 540px) {
+    .theme { border-radius: 14px; }
+    .theme__card { aspect-ratio: 1.44; }
+    .theme__regions { padding: 0 8px; }
+    .theme__card .card__text {
+      padding: 34px 10px 10px;
+    }
+    .theme__card .card__title {
+      font-size: 14px;
+      line-height: 18px;
+    }
+    .theme__regions a {
+      min-height: 44px;
+      padding: 7px 0;
+      gap: 5px;
+      font-size: 12px;
+      line-height: 17px;
+    }
+    .theme__regions svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+
+  .category-tabs {
+    display: flex;
+    gap: 28px;
+    margin: 16px 0 24px;
+    border-bottom: 1px solid #DCE5F3;
+  }
+  .category-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 3px;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    color: #455B7B;
+    font: 600 16px/24px Montserrat, sans-serif;
+    cursor: pointer;
+  }
+  .category-tab svg, .tour-feature svg {
+    width: 21px;
+    height: 21px;
+    stroke: currentColor;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+    flex-shrink: 0;
+  }
+  .category-tab:hover, .category-tab[aria-selected="true"] { color: var(--ets-blue); }
+  .category-tab[aria-selected="true"] { border-color: currentColor; }
+  .category-tab:focus-visible, .hotels__all:focus-visible {
+    outline: 2px solid var(--ets-blue);
+    outline-offset: 3px;
+  }
+  .tours [hidden], .transport [hidden] { display: none; }
+  .tour-grid {
+    display: grid;
+    grid-template-columns: 1.42fr 1fr 1fr;
+    grid-template-rows: repeat(2, clamp(165px, 15vw, 200px));
+    gap: 20px;
+  }
+  .tour-grid li { min-width: 0; min-height: 0; }
+  .tour-feature { grid-row: span 2; }
+  .tour-grid .card {
+    height: 100%;
+    width: 100%;
+    aspect-ratio: auto;
+    border-radius: 20px;
+  }
+  .tour-grid .card__text {
+    padding: 58px 20px 18px;
+    background: linear-gradient(transparent, rgba(0, 9, 41, .78));
+  }
+  .tour-feature .card__text { padding: 100px 26px 26px; }
+  .tour-feature .card__title { font-size: 26px; line-height: 32px; }
+  .tour-feature svg {
+    position: absolute;
+    bottom: 26px;
+    right: 24px;
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 50%;
+    padding: 6px;
+  }
+  .tour-feature .card__text { padding-right: 68px; }
+  .tours .chips { padding: 0; gap: 10px; }
+  .tours .chips a { min-height: 46px; padding: 9px 16px; font-size: 14px; }
+  @media (min-width: 741px) and (max-width: 1023px) {
+    .tour-grid { gap: 12px; grid-template-columns: 1.25fr 1fr 1fr; }
+    .tour-grid .card__text { padding: 40px 14px 14px; }
+    .tour-feature .card__title { font-size: 21px; line-height: 27px; }
+    .tour-feature svg { display: none; }
+  }
+  @media (max-width: 740px) {
+    .tour-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: clamp(154px, 43vw, 224px) repeat(2, clamp(120px, 32vw, 180px));
+      gap: 12px;
+    }
+    .tour-feature { grid-row: auto; grid-column: 1 / -1; }
+    .category-tabs { gap: 16px; margin: 12px 0 18px; }
+    .category-tab { font-size: 14px; line-height: 20px; gap: 6px; padding: 12px 0; }
+    .category-tab svg { width: 18px; height: 18px; }
+    .tour-grid .card { border-radius: 14px; }
+    .tour-grid .card__text { padding: 35px 11px 11px; gap: 2px; }
+    .tour-grid .card__title { font-size: 14px; line-height: 18px; }
+    .tour-feature .card__text { padding: 54px 56px 14px 14px; }
+    .tour-feature .card__title { font-size: 19px; line-height: 24px; }
+    .tour-feature svg { right: 14px; bottom: 14px; width: 30px; height: 30px; }
+    .tours .hotels__all { font-size: 13px; }
+    .tours .chips { gap: 8px; margin-top: 16px; padding-bottom: 4px; }
+    .tours .chips a { font-size: 13px; min-height: 44px; padding: 8px 13px; }
+  }
+  @media (max-width: 370px) {
+    .category-tab { font-size: 13px; }
+    .category-tabs { gap: 12px; }
+    .tour-grid .card__title { font-size: 13px; }
+    .tour-feature .card__title { font-size: 18px; }
+  }
+
+  .transport-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: stretch;
+    gap: 36px;
+  }
+  .ticket-cities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .ticket-cities .card {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 164px;
+    border-radius: 18px;
+  }
+  .ticket-cities .card__text {
+    padding: 52px 18px 16px;
+    background: linear-gradient(transparent, rgba(0,9,41,.8));
+  }
+  .ticket-cities .card__title { font-size: 17px; line-height: 23px; }
+  .ticket-routes {
+    display: grid;
+    grid-template-rows: repeat(6, minmax(56px, 1fr));
+    border-top: 1px solid #dce5f3;
+  }
+  .ticket-routes li { border-bottom: 1px solid #dce5f3; }
+  .ticket-routes h3 { height: 100%; font: inherit; margin: 0; }
+  .ticket-routes a {
+    display: grid;
+    grid-template-columns: 1fr 60px 1.1fr auto 18px;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px;
+    height: 100%;
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+  .ticket-routes a:hover, .ticket-routes a:focus-visible {
+    color: var(--ets-blue);
+    background-color: #f4f8ff;
+  }
+  .ticket-routes a:focus-visible { outline: 2px solid var(--ets-blue); }
+  .route-direction {
+    display: flex;
+    align-items: center;
+    color: var(--ets-blue);
+    gap: 4px;
+  }
+  .route-direction::before, .route-direction::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed #89ade2;
+  }
+  .ticket-routes svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    stroke: var(--ets-blue);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .ticket-routes .ticket-type {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    color: #506888;
+  }
+  @media (max-width: 1060px) {
+    .transport-grid { gap: 20px; grid-template-columns: 1fr 1fr; }
+    .ticket-routes a {
+      font-size: 14px;
+      grid-template-columns: 1fr 36px 1.1fr auto 16px;
+      padding: 0 3px;
+      gap: 8px;
+    }
+    .ticket-cities .card__text { padding: 40px 12px 13px; }
+    .ticket-cities .card__title { font-size: 15px; line-height: 20px; }
+  }
+  @media (max-width: 800px) {
+    .transport-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+    .ticket-cities { gap: 12px; }
+    .ticket-cities .card {
+      min-height: 0;
+      height: clamp(112px, 30vw, 164px);
+      border-radius: 14px;
+    }
+    .ticket-cities .card__text { padding: 36px 10px 11px; }
+    .ticket-cities .card__title { font-size: 14px; line-height: 18px; }
+    .ticket-routes { grid-template-rows: repeat(6, minmax(52px, 1fr)); }
+    .transport .hotels__all { font-size: 13px; }
+  }
+  @media (max-width: 420px) {
+    .ticket-routes a {
+      grid-template-columns: 1fr 32px 1.1fr auto 14px;
+      padding: 0;
+      gap: 5px;
+    }
+    .ticket-routes .ticket-type { font-size: 12px; }
+    .ticket-routes svg { width: 15px; height: 15px; }
+  }
+  @media (max-width: 355px) {
+    .ticket-routes a { font-size: 13px; grid-template-columns: 1fr 18px 1fr auto 14px; }
+    .route-direction::before, .route-direction::after { display: none; }
+    .ticket-routes .ticket-type { font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+<section class="hotels" aria-labelledby="hotels-title">
+  <div class="hotels__head">
+    <div class="hotels__title">
+      <h2 id="hotels-title">Oteller</h2>
+      <span aria-hidden="true"></span>
+    </div>
+    <a class="hotels__all" href="https://www.etstur.com/Otel">Tüm Oteller<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+  </div>
+
+  <div class="hotels__body">
+  <div class="tabs" role="tablist" aria-label="Otel bölgeleri" aria-orientation="vertical">
+    <button class="tab" type="button" role="tab" id="tab-populer" aria-controls="panel-populer" aria-selected="true"><span>Popüler Bölgeler</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="tab" type="button" role="tab" id="tab-deniz" aria-controls="panel-deniz" aria-selected="false" tabindex="-1"><span>Deniz Tatili</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="tab" type="button" role="tab" id="tab-doga" aria-controls="panel-doga" aria-selected="false" tabindex="-1"><span>Doğa ve Kültür</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="tab" type="button" role="tab" id="tab-sehir" aria-controls="panel-sehir" aria-selected="false" tabindex="-1"><span>Şehir Otelleri</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button class="tab" type="button" role="tab" id="tab-yurtdisi" aria-controls="panel-yurtdisi" aria-selected="false" tabindex="-1"><span>Yurt Dışı</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+
+  <div class="hotels__panels">
+  <div class="panel panel--grid" role="tabpanel" id="panel-populer" aria-labelledby="tab-populer">
+    <div class="slider">
+      <ul class="slider__track">
+        <li class="slide"><a class="card" href="https://www.etstur.com/Antalya-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/14d3adbc9a6c5cb795d16aa719ae9802_20240320134706.jpg" alt=""><div class="card__text"><h3 class="card__title">Antalya Otelleri</h3><small aria-hidden="true">1.418 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Kibris-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/eb30beab2ae46940d8b4503463666a47_20240124115343.jpg" alt=""><div class="card__text"><h3 class="card__title">Kıbrıs Otelleri</h3><small aria-hidden="true">113 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Bodrum-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/3f77d34eb09b892d30f322f1580725c0_20241003200257.jpg" alt=""><div class="card__text"><h3 class="card__title">Bodrum Otelleri</h3><small aria-hidden="true">378 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Fethiye-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/2d600bef6fbbc1dff9d429868e16141f_20240320134533.jpg" alt=""><div class="card__text"><h3 class="card__title">Fethiye Otelleri</h3><small aria-hidden="true">298 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Marmaris-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/3307169ea27fb11f68d36d67cb8453c3_20240320134635.jpg" alt=""><div class="card__text"><h3 class="card__title">Marmaris Otelleri</h3><small aria-hidden="true">261 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Kapadokya-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/7c1b4d107ce78639926c600c84737902_20241121153938.jpg" alt=""><div class="card__text"><h3 class="card__title">Kapadokya Otelleri</h3><small aria-hidden="true">535 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Kusadasi-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/db036e813d0eb60448275088dbea76e2_20240320134608.jpg" alt=""><div class="card__text"><h3 class="card__title">Kuşadası Otelleri</h3><small aria-hidden="true">118 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Uludag-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/ee810ed7b3fa18d5e5620b362d8b5d6e_20241121153723.jpg" alt=""><div class="card__text"><h3 class="card__title">Uludağ Otelleri</h3><small aria-hidden="true">18 Otel</small></div></a></li>
+      </ul>
+    </div>
+    <ul class="chips">
+      <li><a href="https://www.etstur.com/Bozcaada-Otelleri">Bozcaada Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Assos-Otelleri">Assos Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Gokceada-Otelleri">Gökçeada Otelleri</a></li>
+    </ul>
+  </div>
+
+  <div class="panel panel--grid" role="tabpanel" id="panel-deniz" aria-labelledby="tab-deniz" hidden>
+    <div class="slider">
+      <ul class="slider__track">
+        <li class="slide"><a class="card" href="https://www.etstur.com/Kibris-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/eb30beab2ae46940d8b4503463666a47_20240124115343.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Kıbrıs Otelleri</h3><small aria-hidden="true">113 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Belek-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/045f258e059dd294053a0ab0c43e421d_20240419174442.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Belek Otelleri</h3><small aria-hidden="true">73 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Alanya-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/5d64e6f9bc751615064ed958317f11c6_20210225155535.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Alanya Otelleri</h3><small aria-hidden="true">264 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Kemer-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/be5a24f74f1a81f3355c25ef3541a582_20240312161500.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Kemer Otelleri</h3><small aria-hidden="true">207 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Kas-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/c1683be984062ff8e81847e4a970050f_20250225143551.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Kaş Otelleri</h3><small aria-hidden="true">1.825 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Side-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/c142a73b77f3c3df40777af2651f4915_20261120153041.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Side Otelleri</h3><small aria-hidden="true">153 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Alacati-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/61fa639de95defb73c7148fe428e0e2c_20210225160755.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Alaçatı Otelleri</h3><small aria-hidden="true">363 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Marmaris-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/7f7e7f456c225fcaa6ab34c24cbcd7f4_20210225161440.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Marmaris Otelleri</h3><small aria-hidden="true">261 Otel</small></div></a></li>
+      </ul>
+    </div>
+    <ul class="chips">
+      <li><a href="https://www.etstur.com/Antalya-Otelleri">Antalya Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Bodrum-Otelleri">Bodrum Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Fethiye-Otelleri">Fethiye Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Kusadasi-Otelleri">Kuşadası Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Didim-Otelleri">Didim Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Cesme-Otelleri">Çeşme Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Cunda-Otelleri">Cunda Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Ayvalik-Otelleri">Ayvalık Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Mersin-Otelleri">Mersin Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Datca-Otelleri">Datça Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Sarimsakli-Otelleri">Sarımsaklı Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Lara-Kundu-Otelleri">Lara-Kundu Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Girne-Otelleri">Girne Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Akyaka-Otelleri">Akyaka Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Mugla-Otelleri">Muğla Otelleri</a></li>
+    </ul>
+  </div>
+
+  <div class="panel panel--grid" role="tabpanel" id="panel-doga" aria-labelledby="tab-doga" hidden>
+    <div class="slider">
+      <ul class="slider__track">
+        <li class="slide"><a class="card" href="https://www.etstur.com/Kapadokya-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/3f517269921b9c89d7bb6b7f3bee1f7b_20240118141421.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Kapadokya Otelleri</h3><small aria-hidden="true">535 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Sapanca-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/c5f12b94a61a38607674bea2fdee9145_20240118141530.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Sapanca Otelleri</h3><small aria-hidden="true">549 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Uludag-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/ee810ed7b3fa18d5e5620b362d8b5d6e_20241121153723.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Uludağ Otelleri</h3><small aria-hidden="true">18 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Abant-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/525c02d4bfc83448e6043bd5fe4da10b_20240118150645.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Abant Otelleri</h3><small aria-hidden="true">27 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Palandoken-Otelleri"><div class="card__text"><h3 class="card__title">Palandöken Otelleri</h3><small aria-hidden="true">12 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Agva-Otelleri"><div class="card__text"><h3 class="card__title">Ağva Otelleri</h3><small aria-hidden="true">50 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Mardin-Otelleri"><div class="card__text"><h3 class="card__title">Mardin Otelleri</h3><small aria-hidden="true">121 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Amasra-Otelleri"><div class="card__text"><h3 class="card__title">Amasra Otelleri</h3><small aria-hidden="true">23 Otel</small></div></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel panel--grid" role="tabpanel" id="panel-sehir" aria-labelledby="tab-sehir" hidden>
+    <div class="slider">
+      <ul class="slider__track">
+        <li class="slide"><a class="card" href="https://www.etstur.com/Istanbul-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/9dfdec610a2711dcf65b95d91edb3e82_20250225143523.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">İstanbul Otelleri</h3><small aria-hidden="true">1.225 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Ankara-Otelleri"><div class="card__text"><h3 class="card__title">Ankara Otelleri</h3><small aria-hidden="true">231 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Izmir-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/613b575738e48701afc584eb20d9858f_20260130111143.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">İzmir Otelleri</h3><small aria-hidden="true">1.148 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/Bursa-Otelleri"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/d844e4081537e93a4d4243a757724302_20260130110954.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Bursa Otelleri</h3><small aria-hidden="true">153 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Eskisehir-Otelleri"><div class="card__text"><h3 class="card__title">Eskişehir Otelleri</h3><small aria-hidden="true">74 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Gaziantep-Otelleri"><div class="card__text"><h3 class="card__title">Gaziantep Otelleri</h3><small aria-hidden="true">79 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Konya-Otelleri"><div class="card__text"><h3 class="card__title">Konya Otelleri</h3><small aria-hidden="true">52 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/Adana-Otelleri"><div class="card__text"><h3 class="card__title">Adana Otelleri</h3><small aria-hidden="true">64 Otel</small></div></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="panel panel--grid" role="tabpanel" id="panel-yurtdisi" aria-labelledby="tab-yurtdisi" hidden>
+    <div class="slider">
+      <ul class="slider__track">
+        <li class="slide"><a class="card" href="https://www.etstur.com/egypt-690"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/fb7de6b191cc55f4f8cf30cad0cfff3a_20260130120133.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Mısır Otelleri</h3><small aria-hidden="true">4.022 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/greece-704"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/d9f4da48d642cd32e974653a69a7fde4_20250723162643.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Yunanistan Otelleri</h3><small aria-hidden="true">24.867 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/sharm-el-sheikh-241873"><img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/b5446f6ce46f05580f3aba830eb84b8f_20250723165651.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Şarm El-Şeyh Otelleri</h3><small aria-hidden="true">351 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/maldives-554"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/e568948f3367522fede49ef3811b0e16_20250723162708.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Maldivler Otelleri</h3><small aria-hidden="true">939 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/dubai-60715"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/8cc1805c2eea3ea8d935a3996b3615da_20231108101313.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Dubai Otelleri</h3><small aria-hidden="true">8.789 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/cairo-268373"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/74c6d5499c6f7c0e2ea908c02d002420_20260130120247.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Kahire Otelleri</h3><small aria-hidden="true">627 Otel</small></div></a></li>
+        <li class="slide"><a class="card" href="https://www.etstur.com/hurghada-287211"><img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/7817e30fedcc2f9a9bb1342cdc78c7cc_20260130120305.jpg" alt="" loading="lazy"><div class="card__text"><h3 class="card__title">Hurgada Otelleri</h3><small aria-hidden="true">413 Otel</small></div></a></li>
+        <li class="slide"><a class="card card--blank" href="https://www.etstur.com/santorini-1001282"><div class="card__text"><h3 class="card__title">Santorini Otelleri</h3><small aria-hidden="true">1.836 Otel</small></div></a></li>
+      </ul>
+    </div>
+    <ul class="chips">
+      <li><a href="https://www.etstur.com/rhodes-175764">Rodos Otelleri</a></li>
+      <li><a href="https://www.etstur.com/samos-1002980">Samos Otelleri</a></li>
+      <li><a href="https://www.etstur.com/alexandroupoli-1002911">Dedeağaç Otelleri</a></li>
+      <li><a href="https://www.etstur.com/chios-1001270">Sakız Adası Otelleri</a></li>
+      <li><a href="https://www.etstur.com/batumi-10867">Batum Otelleri</a></li>
+      <li><a href="https://www.etstur.com/Karadag-Otelleri">Karadağ Otelleri</a></li>
+      <li><a href="https://www.etstur.com/bali-133706">Bali Otelleri</a></li>
+    </ul>
+    <div class="foreign-all">
+      <a class="hotels__all" href="https://www.etstur.com/Yurt-Disi-Oteller">Tüm Yurt Dışı Otelleri<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    </div>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section id="tatil-temalari" class="hotels themes" aria-labelledby="themes-title" aria-roledescription="kaydırılabilir liste">
+  <div class="hotels__head">
+    <div class="hotels__title">
+      <h2 id="themes-title">Tatil Temaları</h2>
+      <span aria-hidden="true"></span>
+    </div>
+    <div class="themes__controls">
+      <span class="themes__range" role="status" aria-atomic="true"></span>
+      <button type="button" id="prev" aria-label="Önceki temalar" aria-controls="themes-grid" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" id="next" aria-label="Sonraki temalar" aria-controls="themes-grid">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+  <ul id="themes-grid" class="themes__grid">
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Erken-Rezervasyon-Otelleri">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/ec800ce036fe400f2046abe5c44ac19f_20261124152153.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Erken Rezervasyon Otelleri</h3></div>
+      </a>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Villa">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/0c10a18d09271474f120bbb49c176676_20241003105439.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Kiralık Villalar</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Fethiye-Kiralik-Villa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Fethiye Kiralık Villa</a></h4></li>
+        <li><h4><a href="https://www.etstur.com/Kas-Kiralik-Villa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Kaş Kiralık Villa</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Bungalov-Evleri">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/6dd96c22490a85feb6c8a4fe494279e1_20261124161529.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Bungalov Evleri</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Sapanca-Bungalov-Evleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Sapanca Bungalov Evleri</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Balayi-Otelleri">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/318c7ea8c1c457521de36d31a82b257e_20210714113321.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Balayı Otelleri</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Kapadokya-Balayi-Otelleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Kapadokya Balayı Otelleri</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Termal-Oteller">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/a0dd1c59dfe453f032b24349c0a3a1a9_20231006124543.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Termal Oteller</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Afyon-Termal-Oteller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Afyon Termal Otelleri</a></h4></li>
+        <li><h4><a href="https://www.etstur.com/Yalova-Termal-Oteller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Yalova Termal Otelleri</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Kayak-Otelleri">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/9cd94c882faded674bf3cc98e99ca27e_20261124161349.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Kayak Otelleri</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Uludag-Kayak-Otelleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Uludağ Kayak Otelleri</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Her-Sey-Dahil-Oteller">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/19cca6eaff3124a35c7376b39f1704a1_20261124160922.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Her Şey Dahil Oteller</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Antalya-Her-Sey-Dahil-Oteller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Antalya Her Şey Dahil Oteller</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Cocuk-Dostu-Oteller">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/46d35c6e727a834613d3756be398fee6_20210714112813.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Çocuk Dostu Oteller</h3></div>
+      </a>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Aquapark-Otelleri">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/b199ec3a37cbc1e03a3a23aca715a659_20240312160700.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Aquapark Otelleri</h3></div>
+      </a>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Denize-Sifir-Oteller">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/97b074488a6a3b3bc82a1934adddbf04_20210225144925.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Denize Sıfır Oteller</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Denize-Sifir-Mersin-Otelleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Mersin Denize Sıfır Oteller</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Yetiskin-Otelleri">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/e7a6364deb5fe890690c59cad50241fc_20240503091033.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Yetişkin Otelleri</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Antalya-Yetiskin-Otelleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Antalya Yetişkin Otelleri</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Apart-Oteller">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/8d498e55074b8396ec8746151d66e037_20261124162043.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Apart Oteller</h3></div>
+      </a>
+      <ul class="theme__regions">
+        <li><h4><a href="https://www.etstur.com/Marmaris-Apart-Otelleri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Marmaris Apart Otelleri</a></h4></li>
+        <li><h4><a href="https://www.etstur.com/Akyaka-Apart-Oteller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Akyaka Apart Oteller</a></h4></li>
+      </ul>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Istanbul-a-Yakin-Oteller">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/e92e9d44470dfc0c7de7bd07b685fa25_20251128130213.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">İstanbul’a Yakın Oteller</h3></div>
+      </a>
+    </li>
+    <li class="theme">
+      <a class="card theme__card" href="https://www.etstur.com/Pansiyonlar">
+        <img src="https://images.etstur.com/imgproxy/definitions/etstur/banner/f8d590d9fdf011e17e05c2995d81b00f_20261124161837.jpg" alt="" loading="lazy">
+        <div class="card__text"><h3 class="card__title">Pansiyonlar</h3></div>
+      </a>
+    </li>
+  </ul>
+</section>
+<section class="hotels tours" id="turlar" aria-labelledby="tours-title">
+  <div class="hotels__head">
+    <div class="hotels__title">
+      <h2 id="tours-title">Turlar</h2>
+      <span aria-hidden="true"></span>
+    </div>
+    <a class="hotels__all" id="all-abroad" href="https://www.etstur.com/Yurtdisi-Tatil-Turlari">Tüm Yurt Dışı Turları<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a class="hotels__all" id="all-cruise" href="https://www.etstur.com/Cruise-Gemi-Turlari" hidden>Tüm Cruise Turları<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+  </div>
+  <div class="category-tabs" role="tablist" aria-label="Tur türleri">
+    <button class="category-tab" role="tab" type="button" id="tab-abroad" aria-controls="panel-abroad" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 2.6c-1-1-2.5-.4-3.6.7l-4.6 4.6-9.5-2.1L2 7.5l7.3 4.3-4 4-2.6-.4-1.2 1.2 4.1 1.9 1.9 4.1 1.2-1.2-.4-2.6 4-4 4.3 7.3 1.7-1.7-2.1-9.5 4.6-4.6c1.1-1.1 1.6-2.7.6-3.7Z"/></svg>Yurt Dışı Turları
+    </button>
+    <button class="category-tab" role="tab" type="button" id="tab-cruise" aria-controls="panel-cruise" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13l9-3 9 3-2.5 6M5.5 19 3 13m3-1V6h12v6M10 6V3h4v3m-2 4v8M2 20q2.5 2.5 5 0 2.5 2.5 5 0 2.5 2.5 5 0 2.5 2.5 5 0"/></svg>Cruise Turları
+    </button>
+  </div>
+  <div role="tabpanel" id="panel-abroad" aria-labelledby="tab-abroad">
+    <ul class="tour-grid">
+      <li class="tour-feature">
+        <a class="card" href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Balkan-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/1200x800/files/images/site/images/cmsRoot/tourMedia/etstur-mostar-kopru-3-1555666449415.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">Balkan Turları</h3>
+            <small aria-hidden="true">98 Tur</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Misir-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/500x500/intranet_definitions/destination/ZmlsZU5hbWU9N18yMDI0MTIyMDEwMjA0N181NTk.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">Mısır Turları</h3>
+            <small aria-hidden="true">39 Tur</small>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Italya-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/500x500/files/images/site/images/cmsRoot/tourMedia/etstur-roma-kolezyum-1555668853945.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">İtalya Turları</h3>
+            <small aria-hidden="true">156 Tur</small>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Dubai-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/500x500/files/images/site/images/cmsRoot/tourMedia/etstur-dubai-genel-1-1555666058502.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">Dubai Turları</h3>
+            <small aria-hidden="true">54 Tur</small>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Japonya-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/500x500/files/images/site/images/cmsRoot/tourMedia/etstur-kyoto-tapinak-1-1555663621680.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">Japonya Turları</h3>
+            <small aria-hidden="true">122 Tur</small>
+          </div>
+        </a>
+      </li>
+    </ul>
+    <ul class="chips">
+      <li><a href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Vizesiz-Yurt-Disi-Turlari">Vizesiz Yurt Dışı Turları</a></li>
+      <li><a href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Sharm-El-Sheikh-Turlari">Şarm El-Şeyh Turları</a></li>
+      <li><a href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Avrupa-Turlari">Avrupa Turları</a></li>
+      <li><a href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Fas-Turlari">Fas Turları</a></li>
+      <li><a href="https://www.etstur.com/Yurtdisi-Tatil-Turlari/Yunan-Adalari-Turlari">Yunan Adaları Turları</a></li>
+    </ul>
+  </div>
+  <div role="tabpanel" id="panel-cruise" aria-labelledby="tab-cruise" hidden>
+    <ul class="tour-grid">
+      <li class="tour-feature">
+        <a class="card" href="https://www.etstur.com/Cruise-Gemi-Turlari/Yunan-Adalari-Cruise-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/1200x800/intranet_definitions/product/ZmlsZU5hbWU9TVNDMTMwMTU2NzRfMjAyNTEyMTExNTMxNDJfMTA5MjQ.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">Yunan Adaları Cruise Turları</h3>
+            <small aria-hidden="true">22 Tur</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Cruise-Gemi-Turlari/Vizesiz-Cruise-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/500x500/intranet_definitions/destination/ZmlsZU5hbWU9SXNrZW5kZXJpeWUtMTkyMHgxMDgwLTJfMjAyNTA1MjYwOTEyNTZfNzYx.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">Vizesiz Cruise Turları</h3>
+            <small aria-hidden="true">36 Tur</small>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Cruise-Gemi-Turlari/Aroya-Cruise">
+          <img src="https://images.etstur.com/imgproxy/resize/500x500/intranet_definitions/product/ZmlsZU5hbWU9SW1hZ2VfMjAyNjExMjQxMjIyNTFfMTEwNTY.jfif" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">Aroya Cruise Turları</h3>
+            <small aria-hidden="true">14 Tur</small>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Cruise-Gemi-Turlari/Istanbul-Kalkisli-Cruise-Turlar">
+          <img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/9dfdec610a2711dcf65b95d91edb3e82_20250225143523.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">İstanbul Kalkışlı Cruise Turları</h3>
+            <small aria-hidden="true">31 Tur</small>
+          </div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/Cruise-Gemi-Turlari/Msc-Cruises-Turlari">
+          <img src="https://images.etstur.com/imgproxy/resize/500x500/intranet_definitions/product/ZmlsZU5hbWU9TVNDMjMwMTk0MzFfMjAyNTA2MjYxNzI1NDJfMTExNDA.jpg" alt="" loading="lazy">
+          <div class="card__text">
+            <h3 class="card__title">MSC Cruises Turları</h3>
+            <small aria-hidden="true">82 Tur</small>
+          </div>
+        </a>
+      </li>
+    </ul>
+    <ul class="chips">
+      <li><a href="https://www.etstur.com/Cruise-Gemi-Turlari/Kusadasi-Kalkisli-Cruise-Turlari">Kuşadası Kalkışlı Cruise Turları</a></li>
+      <li><a href="https://www.etstur.com/Cruise-Gemi-Turlari/Izmir-cesme-Kalkisli-Cruise-Turlar">Çeşme Kalkışlı Cruise Turları</a></li>
+      <li><a href="https://www.etstur.com/Cruise-Gemi-Turlari/Selectum-Blu-Turlari">Selectum Blu Turları</a></li>
+      <li><a href="https://www.etstur.com/Cruise-Gemi-Turlari/Norvec-Fiyortlari-Turlari">Norveç Fiyortları Turları</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hotels transport" id="ulasim" aria-labelledby="transport-title">
+  <div class="hotels__head">
+    <div class="hotels__title">
+      <h2 id="transport-title">Ulaşım</h2>
+      <span aria-hidden="true"></span>
+    </div>
+    <a class="hotels__all" id="all-flight" href="https://www.etstur.com/Ucak-Bileti">Uçak Bileti Ara<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+    <a class="hotels__all" id="all-bus" href="https://www.etstur.com/otobus-bileti" hidden>Otobüs Bileti Ara<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
+  </div>
+  <div class="category-tabs" role="tablist" aria-label="Ulaşım türü">
+    <button class="category-tab" role="tab" type="button" id="tab-flight" aria-controls="panel-flight" aria-selected="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 2.6c-1-1-2.5-.4-3.6.7l-4.6 4.6-9.5-2.1L2 7.5l7.3 4.3-4 4-2.6-.4-1.2 1.2 4.1 1.9 1.9 4.1 1.2-1.2-.4-2.6 4-4 4.3 7.3 1.7-1.7-2.1-9.5 4.6-4.6c1.1-1.1 1.6-2.7.6-3.7Z"/></svg>Uçak Bileti
+    </button>
+    <button class="category-tab" role="tab" type="button" id="tab-bus" aria-controls="panel-bus" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 12h16M4 7h16M8 15h1m6 0h1M7 19v2m10-2v2"/></svg>Otobüs Bileti
+    </button>
+  </div>
+  <div class="transport-grid" role="tabpanel" id="panel-flight" aria-labelledby="tab-flight">
+    <ul class="ticket-cities" aria-label="Varış noktaları">
+      <li>
+        <a class="card" href="https://www.etstur.com/kibris-ucak-bileti">
+          <img src="https://images.etstur.com/imgproxy/definitions/etstur/page_management/eb30beab2ae46940d8b4503463666a47_20240124115343.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">Kıbrıs Uçak Bileti</h3></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/antalya-ucak-bileti">
+          <img src="https://images.etstur.com/imgproxy/definitions/etstur/navbar/14d3adbc9a6c5cb795d16aa719ae9802_20240320134706.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">Antalya Uçak Bileti</h3></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/istanbul-ucak-bileti">
+          <img src="https://images.etstur.com/imgproxy/assets/web/bus/city/istanbul-min.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">İstanbul Uçak Bileti</h3></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/dubai-ucak-bileti">
+          <img src="https://images.etstur.com/imgproxy/resize/800x450/files/images/site/images/cmsRoot/tourMedia/etstur-dubai-genel-2-1555666058618.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">Dubai Uçak Bileti</h3></div>
+        </a>
+      </li>
+    </ul>
+    <ul class="ticket-routes" aria-label="Popüler rotalar">
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/istanbul-kibris-ucak-bileti" aria-label="İstanbul – Kıbrıs Uçak Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Kıbrıs</span>
+            <span class="ticket-type">Uçak Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/istanbul-antalya-ucak-bileti" aria-label="İstanbul – Antalya Uçak Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Antalya</span>
+            <span class="ticket-type">Uçak Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/istanbul-tokyo-ucak-bileti" aria-label="İstanbul – Tokyo Uçak Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Tokyo</span>
+            <span class="ticket-type">Uçak Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/izmir-kibris-ucak-bileti" aria-label="İzmir – Kıbrıs Uçak Bileti">
+            <span>İzmir</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Kıbrıs</span>
+            <span class="ticket-type">Uçak Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/istanbul-erzurum-ucak-bileti" aria-label="İstanbul – Erzurum Uçak Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Erzurum</span>
+            <span class="ticket-type">Uçak Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/istanbul-bodrum-ucak-bileti" aria-label="İstanbul – Bodrum Uçak Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Bodrum</span>
+            <span class="ticket-type">Uçak Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+    </ul>
+  </div>
+  <div class="transport-grid" role="tabpanel" id="panel-bus" aria-labelledby="tab-bus" hidden>
+    <ul class="ticket-cities" aria-label="Varış noktaları">
+      <li>
+        <a class="card" href="https://www.etstur.com/otobus-bileti/istanbul">
+          <img src="https://images.etstur.com/imgproxy/assets/web/bus/city/istanbul-min.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">İstanbul Otobüs Bileti</h3></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/otobus-bileti/ankara">
+          <img src="https://images.etstur.com/imgproxy/assets/web/bus/city/ankara-min.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">Ankara Otobüs Bileti</h3></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/otobus-bileti/antalya">
+          <img src="https://images.etstur.com/imgproxy/assets/web/bus/city/antalya-min.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">Antalya Otobüs Bileti</h3></div>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="https://www.etstur.com/otobus-bileti/izmir">
+          <img src="https://images.etstur.com/imgproxy/assets/web/bus/city/izmir-min.jpg" alt="" loading="lazy">
+          <div class="card__text"><h3 class="card__title">İzmir Otobüs Bileti</h3></div>
+        </a>
+      </li>
+    </ul>
+    <ul class="ticket-routes" aria-label="Popüler rotalar">
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/otobus-bileti/ankara-istanbul" aria-label="Ankara – İstanbul Otobüs Bileti">
+            <span>Ankara</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>İstanbul</span>
+            <span class="ticket-type">Otobüs Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/otobus-bileti/istanbul-antalya" aria-label="İstanbul – Antalya Otobüs Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Antalya</span>
+            <span class="ticket-type">Otobüs Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/otobus-bileti/istanbul-bodrum" aria-label="İstanbul – Bodrum Otobüs Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Bodrum</span>
+            <span class="ticket-type">Otobüs Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/otobus-bileti/istanbul-rize" aria-label="İstanbul – Rize Otobüs Bileti">
+            <span>İstanbul</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Rize</span>
+            <span class="ticket-type">Otobüs Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/otobus-bileti/izmir-alacati" aria-label="İzmir – Alaçatı Otobüs Bileti">
+            <span>İzmir</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Alaçatı</span>
+            <span class="ticket-type">Otobüs Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+      <li>
+        <h3>
+          <a href="https://www.etstur.com/otobus-bileti/mersin-ankara" aria-label="Mersin – Ankara Otobüs Bileti">
+            <span>Mersin</span>
+            <span class="route-direction" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span>
+            <span>Ankara</span>
+            <span class="ticket-type">Otobüs Bileti</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+          </a>
+        </h3>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  function setupTabs(tabList) {
+    const tabs = Array.from(tabList.querySelectorAll('[role="tab"]'));
+    function selectTab(active) {
+      for (const tab of tabs) {
+        const selected = tab === active;
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        const seeAll = document.getElementById(tab.id.replace('tab-', 'all-'));
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panel.hidden = !selected;
+        if (seeAll) seeAll.hidden = !selected;
+        if (selected) {
+          for (const list of panel.querySelectorAll('.slider__track, .chips')) {
+            list.scrollTo({left: 0, behavior: 'instant'});
+          }
+        }
+      }
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', event => {
+        const hotelNavigation = tabList.classList.contains('tabs');
+        const steps = {ArrowRight: 1, ArrowLeft: -1};
+        if (hotelNavigation) Object.assign(steps, {ArrowDown: 1, ArrowUp: -1});
+        let target;
+        if (event.key === 'Home') target = tabs[0];
+        else if (event.key === 'End') target = tabs[tabs.length - 1];
+        else if (steps[event.key]) target = tabs[(index + steps[event.key] + tabs.length) % tabs.length];
+        else return;
+        event.preventDefault();
+        selectTab(target);
+        target.focus();
+      });
+    });
+  }
+  const hotelTabs = document.querySelector('.tabs');
+  const mobileQuery = matchMedia('(max-width: 1023px)');
+  function setOrientation() {
+    hotelTabs.setAttribute('aria-orientation', mobileQuery.matches ? 'horizontal' : 'vertical');
+  }
+  mobileQuery.addEventListener('change', setOrientation);
+  setOrientation();
+  document.querySelectorAll('[role="tablist"]').forEach(setupTabs);
+
+  const grid = document.getElementById('themes-grid');
+  const previous = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const range = document.querySelector('.themes__range');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  const narrowScreen = matchMedia('(max-width: 740px)');
+  const cards = Array.from(grid.children);
+
+  function arrangeCards() {
+    const order = narrowScreen.matches ? [0, 4, 2, 6, 1, 5, 3, 7] : [0, 1, 2, 3, 4, 5, 6, 7];
+    for (const index of order) grid.insertBefore(cards[index], cards[8]);
+    grid.scrollLeft = 0;
+    update();
+  }
+
+  function position() {
+    const columns = Number(getComputedStyle(grid).getPropertyValue('--columns'));
+    const stride = grid.children[2].getBoundingClientRect().left - grid.children[0].getBoundingClientRect().left;
+    const last = Math.ceil(grid.children.length / 2) - columns;
+    const first = Math.max(0, Math.min(last, Math.round(grid.scrollLeft / stride)));
+    return { columns, first, last, stride };
+  }
+
+  function update() {
+    const { first, columns } = position();
+    previous.disabled = grid.scrollLeft <= 1;
+    next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 1;
+    const text = (first * 2 + 1) + '–' + Math.min((first + columns) * 2, grid.children.length) + ' / ' + grid.children.length;
+    if (range.textContent !== text) range.textContent = text;
+  }
+
+  function move(direction) {
+    const { first, last, columns, stride } = position();
+    const step = columns - 1;
+    const target = Math.max(0, Math.min(last, first + direction * step));
+    grid.scrollTo({left: target * stride, behavior: motion.matches ? 'instant' : 'smooth'});
+  }
+
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  grid.addEventListener('scroll', update, {passive: true});
+  narrowScreen.addEventListener('change', arrangeCards);
+  new ResizeObserver(update).observe(grid);
+  arrangeCards();
+</script>
+</body>
+</html>
